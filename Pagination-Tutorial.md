@@ -15,16 +15,17 @@
 * Create instance with following options.
    * itemCount : Total item count
    * itemPerPage : Item count per page
-   * itemPerPageList : Display page link count
-   * pagePerPageList : Pagination Pagination Display page after pagination draw.
-   * page : Page move unit.
+   * pagePerPageList  Display page link count
+   * page : page Display page after pagination draw
+   * moveUnit : Unit for move
    * isCenterAlign : Whether current page keep center or not
-   * insertTextNode : Page links markup coupler (Ex &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a> => a can be "\n" or " ", use this option.
-   * classPrefix : Class name prefix
-   * firstItemClassName : Class name is granted first page link item
-   * lastItemClassName : Class name is granted first page link item
-   * pageTemplate : Set markup to show page item such as 1, 2, 3, .. {=page} will be changed each page number.
-   * currentPageTemplate : Set markup current page {=page} will be changed current page number.
+   * insertTextNode : The coupler between page links <br>
+(Ex &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a> => a can be "\n" or " ", use this option.
+   * classPrefix : A prefix of class name
+   * firstItemClassName : The class name will be granted first page link item
+   * lastItemClassName : The class name will be granted first page link item
+   * pageTemplate : The markup template to show page item such as 1, 2, 3, .. {=page} will be changed each page number
+   * currentPageTemplate : The markup template for current page {=page} will be changed current page number
    * $pre_endOn : The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.
    * $preOn : The button element to move previouse page. If this option is not exist and the element that has class 'pre', component do not create this button.
    * $nextOn : The button element to move next page. If this option is not exist and the element that has class 'next', component do not create this button.

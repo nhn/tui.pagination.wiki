@@ -78,8 +78,8 @@ var pagination = new ne.component.Pagination({
 ````
 ### Custom Event
 
-* Custom event callback get parameter evetData. EventData include ePage that is target page.
-* Next example call ajax and run command defence on ajax result, If the result is not available stop draw.
+* Custom event callback get parameter 'evetData'. The eventData include ePage that is target page.
+* Next example call ajax and move page to 'ePage' defence on ajax result, If the custom event return false, pagination component escape from flow to move.
 
 ````javascript
 pagination.on('beforeMove', function(eventData) {
@@ -94,6 +94,7 @@ pagination.on('beforeMove', function(eventData) {
 
 });
 ````
+
 ### Example for custom event
 https://nhnent.github.io/fe.component-pagination/1.0.0/tutorial-sample1.html
 

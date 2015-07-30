@@ -1,4 +1,4 @@
-### Load require files
+### Load all required files
 
 ```html
 ...
@@ -8,19 +8,17 @@
 ...
 ```
 
-* Require files must be loaded first.
+* All of the required files should be loaded first.
 
-### Create Pagination
+### Creating a Pagination
 
-* Create instance with following options.
-   * itemCount : Total item count
-   * itemPerPage : Item count per page
-   * pagePerPageList : Display page link count
-   * page : page Display page after pagination draw
-   * moveUnit : Unit for move
+* The options for creating a instance. 
+   * itemCount : A count of total items
+   * itemPerPage : A item count per a page
+   * pagePerPageList : A page link count for display
+   * page : A default number of the page which is shown when the web-page be loaded.
+   * moveUnit : A unit for move
    * isCenterAlign : Whether current page keep center or not
-   * insertTextNode : The coupler between page links <br>
-(Ex &lt;a href="#">11&lt;/a>&lt;a href="#">12&lt;/a> => a can be "\n" or " ", use this option.
    * classPrefix : A prefix of class name
    * firstItemClassName : The class name will be granted first page link item
    * lastItemClassName : The class name will be granted first page link item

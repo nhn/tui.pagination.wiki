@@ -1,5 +1,5 @@
-### Load all required files
-
+## Load all required files
+All of the required files should be loaded first.
 ```html
 ...
 <script type="text/javascript" src="jquery1.8.3.js"></script>
@@ -8,35 +8,36 @@
 ...
 ```
 
-* All of the required files should be loaded first.
+<br>
+## Creating a Pagination
+#### You can use these options for creating a pagination.
+[The options for creating a instance]
 
-### Creating a Pagination
+|Name|Description|
+| ---- | ---- |
+|itemCount|A count of total items|
+|itemPerPage|A item count per a page|
+|pagePerPageList|A page link count for display|
+|page|A default number of the page which is shown when the web-page be loaded|
+|moveUnit|A unit for move|
+|isCenterAlign|Whether current page keep center or not|
+|classPrefix|A prefix of class name|
+|firstItemClassName|The class name will be granted first page link item|
+|lastItemClassName|The class name will be granted first page link item|
+|pageTemplate|The markup template to show page item such as 1, 2, 3, .. {=page} will be changed each page number|
+|currentPageTemplate|The markup template for current page {=page} will be changed current page number|
+|$pre_endOn|The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button|
+|$preOn|The button element to move previouse page. If this option is not exist and the element that has class 'pre', component do not create this button|
+|$nextOn|The button element to move next page. If this option is not exist and the element that has class 'next', component do not create this button|
+|$lastOn|The button element to move last page. If this option is not exist and the element that has class 'last', component do not create this button|
+|$pre_endOff|The element to show that pre_endOn button is not enable. If this option is not exist and the element that has class 'pre_endOff', component do not create this button|
+|$preOff|The element to show that preOn button is not enable. If this option is not exist and the element that has class 'preOff', component do not create this button|
+|$nextOff|The element to show that nextOn button is not enable. If this option is not exist and the element that has class 'nextOff', component do not create this button|
+|$lastOff|The element to show that lastOn button is not enable. If this option is not exist and the element that has class 'lastOff', component do not create this button|
+|element|$element Pagination container|
 
-* The options for creating a instance
-   * itemCount : A count of total items
-   * itemPerPage : A item count per a page
-   * pagePerPageList : A page link count for display
-   * page : A default number of the page which is shown when the web-page be loaded.
-   * moveUnit : A unit for move
-   * isCenterAlign : Whether current page keep center or not
-   * classPrefix : A prefix of class name
-   * firstItemClassName : The class name will be granted first page link item
-   * lastItemClassName : The class name will be granted first page link item
-   * pageTemplate : The markup template to show page item such as 1, 2, 3, .. {=page} will be changed each page number
-   * currentPageTemplate : The markup template for current page {=page} will be changed current page number
-   * $pre_endOn : The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.
-   * $preOn : The button element to move previouse page. If this option is not exist and the element that has class 'pre', component do not create this button.
-   * $nextOn : The button element to move next page. If this option is not exist and the element that has class 'next', component do not create this button.
-   * $lastOn The button element to move last page. If this option is not exist and the element that has class 'last', component do not create this button.
-   * $pre_endOff : The element to show that pre_endOn button is not enable. If this option is not exist and the element that has class 'pre_endOff', component do not create this button.
-   * $preOff : The element to show that preOn button is not enable. If this option is not exist and the element that has class 'preOff', component do not create this button.
-   * $nextOff : The element to show that nextOn button is not enable. If this option is not exist and the element that has class 'nextOff', component do not create this button.
-   * $lastOff : The element to show that lastOn button is not enable. If this option is not exist and the element that has class 'lastOff', component do not create this button.
-   * element : $element Pagination container
-
-
-* First you have to make markup like next example.
-
+<br>
+#### First, you have to make markup like next example.
 ``` html
 ....
 <div class="paginate1 pagination loaded">
@@ -48,8 +49,8 @@
 ....
 ```
 
-* And you can also make javascript code like next example.
-
+<br>
+#### And you can also make javascript code like next example.
 ````javascript
 var pagination = new ne.component.Pagination({
     itemCount: 10,
@@ -74,8 +75,9 @@ var pagination = new ne.component.Pagination({
     $lastOff: $('.page1').find('.last_off')
 }, $('.paginate1'));
 ````
-### Custom Event
 
+<br>
+## Custom Event
 * Custom event callback get parameter 'evetData'. The eventData include ePage that is target page.
 * Next example call ajax and move page to 'ePage' defence on ajax result, If the custom event return false, pagination component escape from flow to move.
 
@@ -93,10 +95,11 @@ pagination.on('beforeMove', function(eventData) {
 });
 ````
 
-### Example for custom event
+> Example for custom event<br>
 https://nhnent.github.io/fe.component-pagination/1.0.0/tutorial-sample1.html
 
-### Notices
+<br>
+## Notices
 * If isCenterAlign option is set true, pageItemCount is odd better.
 * The insertTextNode option can be change rendering.
 * Each buttons show up only available case.

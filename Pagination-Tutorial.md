@@ -12,7 +12,7 @@
 
 ### Creating a Pagination
 
-* The options for creating a instance. 
+* The options for creating a instance
    * itemCount : A count of total items
    * itemPerPage : A item count per a page
    * pagePerPageList : A page link count for display

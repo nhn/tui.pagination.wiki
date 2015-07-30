@@ -10,8 +10,7 @@ All of the required files should be loaded first.
 
 <br>
 ## Creating a Pagination
-#### You can use these options for creating a pagination.
-[The options for creating a instance]
+#### You can set each options such as
 
 |Name|Description|
 | ---- | ---- |

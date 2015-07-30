@@ -15,7 +15,7 @@
 * Create instance with following options.
    * itemCount : Total item count
    * itemPerPage : Item count per page
-   * pagePerPageList  Display page link count
+   * pagePerPageList : Display page link count
    * page : page Display page after pagination draw
    * moveUnit : Unit for move
    * isCenterAlign : Whether current page keep center or not

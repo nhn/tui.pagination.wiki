@@ -51,7 +51,7 @@ All of the required files should be loaded first.
 <br>
 #### And you can also make javascript code like next example.
 ````javascript
-var pagination = new ne.component.Pagination({
+var pagination = new tui.component.Pagination({
     itemCount: 10,
     itemPerPage: 10,
     pagePerPageList: 10,

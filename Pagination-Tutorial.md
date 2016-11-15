@@ -4,7 +4,7 @@ All of the required files should be loaded first.
 ...
 <script type="text/javascript" src="jquery1.8.3.js"></script>
 <script type="text/javascript" src="code-snippet.js"></script>
-<script type="text/javascript" src="component-pagination.js"></script>
+<script type="text/javascript" src="tui-component-pagination.js"></script>
 ...
 ```
 

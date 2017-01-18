@@ -1,104 +1,171 @@
-## Load all required files
-All of the required files should be loaded first.
+## Add dependency files
+
+To use pagination components, you must include CSS and JavaScript files.
+These files can be downloaded from the `dist` folder in the repository.
+
+#### CSS File
+
 ```html
-...
-<script type="text/javascript" src="jquery1.8.3.js"></script>
+<link rel="stylesheet" href="tui-component-pagination.css">
+```
+
+#### JS Files
+```html
 <script type="text/javascript" src="code-snippet.js"></script>
 <script type="text/javascript" src="tui-component-pagination.js"></script>
+```
+
+## Creating pagination components
+
+#### Step 1. Adding a container element that the pagination component will be created.
+
+```html
+<div id="pagination" class="tui-pagination"></div>
+```
+
+#### Step 2. Create instance.
+
+Create an instance by passing the container element and option values as parameters.
+Container element values are required and the component set to default values when created without options.
+
+* Created with the id selector of the container element
+  ```js
+  var pagination = new tui.component.Pagination('pagination');
+  ```
+
+* Created with a container element
+  ```js
+  var container = document.getElementById('pagination');
+  var pagination = new tui.component.Pagination(container);
+  ```
+
+* Create with options
+  ```js
+  var options = {
+      totalItems: 10,
+      itemsPerPage: 10,
+      visiblePages: 10,
+      page: 1,
+      centerAlign: false,
+      firstItemClassName: 'first-child',
+      lastItemClassName: 'last-child',
+      template: {
+          page: '<a href="#" class="tui-page-btn">{{page}}</a>',
+          currentPage: '<strong class="tui-page-btn tui-is-selected">{{page}}</strong>',
+          moveButton:
+              '<a href="#" class="tui-page-btn tui-{{type}}">' +
+                  '<span class="tui-ico-{{type}}">{{type}}</span>' +
+              '</a>',
+          disabledMoveButton:
+              '<span class="tui-page-btn tui-is-disabled tui-{{type}}">' +
+                  '<span class="tui-ico-{{type}}">{{type}}</span>' +
+              '</span>',
+          moreButton:
+              '<a href="#" class="tui-page-btn tui-{{type}}-is-ellip">' +
+                  '<span class="tui-ico-ellip">...</span>' +
+              '</a>'
+       }
+  };
+
+  var pagination = new tui.component.Pagination('pagination', options);
+  ```
+
+Information about each option is as follows:
+
+|Name|Type|Description|
+|---|---|---|
+|`totalItems`|`number`|Total number of items|
+|`itemsPerPage`|`number`|Number of items to draw per page|
+|`visiblePages`|`number`|Number of pages to display|
+|`page`|`number`|Current page to display|
+|`centerAlign`|`boolean`|Whether the page is moved to centered or not|
+|`firstItemClassName`|`string`|The style class name of the first page button|
+|`lastItemClassName`|`string`|The style class name of the last page button|
+|`template`|`string|function`|Template for page and move buttons|
+
+## How to use template
+
+The user can customize the page or move buttons, and the detailed options for the elements that can be created with the template option (`template`) are as follows.
+
+|Name|Type|
+|---|---|
+|`page`|Each page|
+|`currentPage`|Current page|
+|`moveButton`|Move buttons (first, previous, next, last)|
+|`disabledMoveButton`|Disabled move buttons|
+|`moreButton`|More pages buttons|
+
+Template options are available in two ways.
+The example below uses the template option to customize the more button.
+
+#### Using string template
+```js
+...
+template: {
+    ...
+    moveButton:
+        '<div class="custom-page-btn custom-{{type}}">' +
+            '<span class="custom-ico-{{type}}"></span>' +
+        '</div>'
+    },
+    ...
 ...
 ```
 
-<br>
-## Creating a Pagination
-#### You can set each options such as
+#### Using a template function
+```js
+...
+template: {
+    ...
+    moveButton: function(type) {
+        var template = '';
 
-|Name|Description|
-| ---- | ---- |
-|itemCount|A count of total items|
-|itemPerPage|A item count per a page|
-|pagePerPageList|A page link count for display|
-|page|A default number of the page which is shown when the web-page be loaded|
-|moveUnit|A unit for move|
-|isCenterAlign|Whether current page keep center or not|
-|classPrefix|A prefix of class name|
-|firstItemClassName|The class name will be granted first page link item|
-|lastItemClassName|The class name will be granted first page link item|
-|pageTemplate|The markup template to show page item such as 1, 2, 3, .. {=page} will be changed each page number|
-|currentPageTemplate|The markup template for current page {=page} will be changed current page number|
-|$pre_endOn|The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button.The button element to move first page. If this option is not exist and the element that has class 'pre_end', component do not create this button|
-|$preOn|The button element to move previouse page. If this option is not exist and the element that has class 'pre', component do not create this button|
-|$nextOn|The button element to move next page. If this option is not exist and the element that has class 'next', component do not create this button|
-|$lastOn|The button element to move last page. If this option is not exist and the element that has class 'last', component do not create this button|
-|$pre_endOff|The element to show that pre_endOn button is not enable. If this option is not exist and the element that has class 'pre_endOff', component do not create this button|
-|$preOff|The element to show that preOn button is not enable. If this option is not exist and the element that has class 'preOff', component do not create this button|
-|$nextOff|The element to show that nextOn button is not enable. If this option is not exist and the element that has class 'nextOff', component do not create this button|
-|$lastOff|The element to show that lastOn button is not enable. If this option is not exist and the element that has class 'lastOff', component do not create this button|
-|element|$element Pagination container|
+        if (type === 'first') {
+            template = '<div class="custom-page-btn">' +
+                           '<span class="custom-ico"></span>' +
+                       '</div>';
+        }
 
-<br>
-#### First, you have to make markup like next example.
-``` html
-....
-<div class="paginate1 pagination loaded">
-   <a href="#" class="pre_end">First</a>
-   <a href="#" class="pre">Prev</a>
-   <a href="#" class="next">Next</a>
-   <a href="#" class="next_end">Last</a>
-</div>
-....
+        return template;
+    },
+    ...
+...
 ```
 
-<br>
-#### And you can also make javascript code like next example.
-````javascript
-var pagination = new tui.component.Pagination({
-    itemCount: 10,
-    itemPerPage: 10,
-    pagePerPageList: 10,
-    page: 1,
-    moveUnit: 'pagelist',
-    isCenterAlign: false,
-    insertTextNode: '',
-    classPrefix: '',
-    firstItemClassName: 'first-child',
-    lastItemClassName: 'last-child',
-    pageTemplate: '<a href="#">{=page}</a>',
-    currentPageTemplate: '<strong>{=page}</strong>',
-    $pre_endOn: $('.page1').find('.first'),
-    $preOn: $('.page1').find('.prev'), 
-    $nextOn: $('.page1').find('.next'),
-    $lastOn: $('.page1').find('.last'),
-    $pre_endOff: $('.page1').find('first_off'),
-    $preOff: $('.page1').find('pre_off'),
-    $nextOff: $('.page1').find('.next_off'),
-    $lastOff: $('.page1').find('.last_off')
-}, $('.paginate1'));
-````
+The property information referenced by each template is as follows.
+When using a template function, the property value is passed to the function parameter and can be referenced.
 
-<br>
-## Custom Event
-* Custom event callback get parameter 'evetData'. The eventData include ePage that is target page.
-* Next example call ajax and move page to 'ePage' defence on ajax result, If the custom event return false, pagination component escape from flow to move.
+|Name|Property Name|Value|
+|---|---|---|
+|`page`|`page`|1, 2, 3...|
+|`currentPage`|`page`|1|
+|`moveButton`|`type`|first, prev, next, last|
+|`disabledMoveButton`|`type`|first, prev, next, last|
+|`moreButton`|`type`|prev, next|
 
-````javascript
-pagination.on('beforeMove', function(eventData) {
+## Using custom events
 
-    var ePage = eventData.page,
-        result = ajax.call({page: ePage});
+There are two custom events available in the pagination component.
+
+For each custom event, the `page` number is returned in the` eventData` object, and `false` in the` beforeMove` event is canceled. (The `afterMove` event also does not fired)
+
+
+```js
+pagination.on('beforeMove', function(eventData.page) {
+    var ePage = eventData.page;
+    var result = ajax.call({page: ePage});
+
     if(result) {
-        pagination. movePageTo(ePage);
+        pagination.movePageTo(ePage);
     } else {
         return false;
     }
-
 });
-````
 
-> Example for custom event<br>
-https://nhnent.github.io/fe.component-pagination/1.0.0/tutorial-sample1.html
+pagination.on('afterMove', function(eventData.page) {
+    var ePage = eventData.page;
+    console.log(ePage);
+});
+```
 
-<br>
-## Notices
-* If isCenterAlign option is set true, pageItemCount is odd better.
-* The insertTextNode option can be change rendering.
-* Each buttons show up only available case.
+For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html)!

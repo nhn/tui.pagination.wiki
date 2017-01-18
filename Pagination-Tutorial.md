@@ -47,8 +47,8 @@ Container element values are required and the component set to default values wh
       visiblePages: 10,
       page: 1,
       centerAlign: false,
-      firstItemClassName: 'first-child',
-      lastItemClassName: 'last-child',
+      firstItemClassName: 'tui-first-child',
+      lastItemClassName: 'tui-last-child',
       template: {
           page: '<a href="#" class="tui-page-btn">{{page}}</a>',
           currentPage: '<strong class="tui-page-btn tui-is-selected">{{page}}</strong>',

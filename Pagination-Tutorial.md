@@ -27,12 +27,12 @@ These files can be downloaded from the `dist` folder in this repository.
 
 Create an instance by passing the container element and option values as parameters.
 
-* Created with the id selector of the container element
+* Create with the id selector of the container element
   ```js
   var pagination = new tui.component.Pagination('pagination', options);
   ```
 
-* Created with a container element
+* Create with a container element
   ```js
   var container = document.getElementById('pagination');
   var pagination = new tui.component.Pagination(container, options);

@@ -17,7 +17,7 @@ These files can be downloaded from the `dist` folder in this repository.
 
 ## Create a pagination component
 
-#### Step 1. Adding a container element that the pagination component will be created.
+#### Step 1. Add a container element that the pagination component will be created.
 
 ```html
 <div id="pagination" class="tui-pagination"></div>

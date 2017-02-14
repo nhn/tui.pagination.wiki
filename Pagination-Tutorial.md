@@ -84,7 +84,7 @@ Information about each option is as follows:
 
 ## How to use template
 
-The user can customize the page or move buttons, and the detailed options for the elements that can be created with the template option (`template`) are as follows.
+You can customize the page or move buttons, and the detailed options for the elements that can be created with the template option (`template`) are as follows.
 
 |Name|Type|
 |---|---|

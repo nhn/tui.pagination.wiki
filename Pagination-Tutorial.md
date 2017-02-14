@@ -26,17 +26,16 @@ These files can be downloaded from the `dist` folder in this repository.
 #### Step 2. Create instance.
 
 Create an instance by passing the container element and option values as parameters.
-Container element values are required and the component set to default values when created without options.
 
 * Created with the id selector of the container element
   ```js
-  var pagination = new tui.component.Pagination('pagination');
+  var pagination = new tui.component.Pagination('pagination', options);
   ```
 
 * Created with a container element
   ```js
   var container = document.getElementById('pagination');
-  var pagination = new tui.component.Pagination(container);
+  var pagination = new tui.component.Pagination(container, options);
   ```
 
 * Create with options

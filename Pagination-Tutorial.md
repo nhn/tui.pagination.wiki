@@ -15,7 +15,7 @@ These files can be downloaded from the `dist` folder in this repository.
 <script type="text/javascript" src="tui-component-pagination.js"></script>
 ```
 
-## Create pagination component
+## Create a pagination component
 
 #### Step 1. Adding a container element that the pagination component will be created.
 

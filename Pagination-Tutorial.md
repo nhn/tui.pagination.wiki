@@ -1,7 +1,7 @@
 ## Add dependency files
 
-To use pagination components, you must include CSS and JavaScript files.
-These files can be downloaded from the `dist` folder in the repository.
+To use a pagination component, you must include CSS and JavaScript files.
+These files can be downloaded from the `dist` folder in this repository.
 
 #### CSS File
 
@@ -15,7 +15,7 @@ These files can be downloaded from the `dist` folder in the repository.
 <script type="text/javascript" src="tui-component-pagination.js"></script>
 ```
 
-## Creating pagination components
+## Create pagination component
 
 #### Step 1. Adding a container element that the pagination component will be created.
 
@@ -168,4 +168,4 @@ pagination.on('afterMove', function(eventData.page) {
 });
 ```
 
-For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html)!
+For more information, see [the example page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).

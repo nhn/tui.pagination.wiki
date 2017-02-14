@@ -1,1 +1,1 @@
-Welcome to the fe.component-pagination wiki!
+Welcome to the tui.component-pagination wiki!

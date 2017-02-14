@@ -28,59 +28,59 @@ These files can be downloaded from the `dist` folder in this repository.
 Create an instance by passing the container element and option values as parameters.
 
 * Create with the id selector of the container element
-  ```js
-  var pagination = new tui.component.Pagination('pagination', options);
-  ```
+```js
+var pagination = new tui.component.Pagination('pagination', options);
+```
 
 * Create with a container element
-  ```js
-  var container = document.getElementById('pagination');
-  var pagination = new tui.component.Pagination(container, options);
-  ```
+```js
+var container = document.getElementById('pagination');
+var pagination = new tui.component.Pagination(container, options);
+```
 
 * Create with options
-  ```js
-  var options = {
-      totalItems: 10,
-      itemsPerPage: 10,
-      visiblePages: 10,
-      page: 1,
-      centerAlign: false,
-      firstItemClassName: 'tui-first-child',
-      lastItemClassName: 'tui-last-child',
-      template: {
-          page: '<a href="#" class="tui-page-btn">{{page}}</a>',
-          currentPage: '<strong class="tui-page-btn tui-is-selected">{{page}}</strong>',
-          moveButton:
-              '<a href="#" class="tui-page-btn tui-{{type}}">' +
-                  '<span class="tui-ico-{{type}}">{{type}}</span>' +
-              '</a>',
-          disabledMoveButton:
-              '<span class="tui-page-btn tui-is-disabled tui-{{type}}">' +
-                  '<span class="tui-ico-{{type}}">{{type}}</span>' +
-              '</span>',
-          moreButton:
-              '<a href="#" class="tui-page-btn tui-{{type}}-is-ellip">' +
-                  '<span class="tui-ico-ellip">...</span>' +
-              '</a>'
-       }
-  };
+```js
+var options = {
+  totalItems: 10,
+  itemsPerPage: 10,
+  visiblePages: 10,
+  page: 1,
+  centerAlign: false,
+  firstItemClassName: 'tui-first-child',
+  lastItemClassName: 'tui-last-child',
+  template: {
+      page: '<a href="#" class="tui-page-btn">{{page}}</a>',
+      currentPage: '<strong class="tui-page-btn tui-is-selected">{{page}}</strong>',
+      moveButton:
+          '<a href="#" class="tui-page-btn tui-{{type}}">' +
+              '<span class="tui-ico-{{type}}">{{type}}</span>' +
+          '</a>',
+      disabledMoveButton:
+          '<span class="tui-page-btn tui-is-disabled tui-{{type}}">' +
+              '<span class="tui-ico-{{type}}">{{type}}</span>' +
+          '</span>',
+      moreButton:
+          '<a href="#" class="tui-page-btn tui-{{type}}-is-ellip">' +
+              '<span class="tui-ico-ellip">...</span>' +
+          '</a>'
+   }
+};
 
-  var pagination = new tui.component.Pagination('pagination', options);
-  ```
+var pagination = new tui.component.Pagination('pagination', options);
+```
 
 Information about each option is as follows:
 
 |Name|Type|Description|
 |---|---|---|
-|`totalItems`|`number`|Total number of items|
-|`itemsPerPage`|`number`|Number of items to draw per page|
-|`visiblePages`|`number`|Number of pages to display|
-|`page`|`number`|Current page to display|
-|`centerAlign`|`boolean`|Whether the page is moved to centered or not|
-|`firstItemClassName`|`string`|The style class name of the first page button|
-|`lastItemClassName`|`string`|The style class name of the last page button|
-|`template`|`string|function`|Template for page and move buttons|
+|`totalItems`|`{number}`|Total number of items|
+|`itemsPerPage`|`{number}`|Number of items to draw per page|
+|`visiblePages`|`{number}`|Number of pages to display|
+|`[page]`|`{number}`|Current page to display|
+|`[centerAlign]`|`{boolean}`|Whether the page is moved to centered or not|
+|`[firstItemClassName]`|`{string}`|The style class name of the first page button|
+|`[lastItemClassName]`|`{string}`|The style class name of the last page button|
+|`[template]`|`{string|function}`|Template for page and move buttons|
 
 ## How to use template
 

@@ -17,13 +17,13 @@ These files can be downloaded from the `dist` folder in this repository.
 
 ## Create a pagination component
 
-#### Step 1. Add a container element that the pagination component will be created.
+### Step 1. Add a container element that the pagination component will be created.
 
 ```html
 <div id="pagination" class="tui-pagination"></div>
 ```
 
-#### Step 2. Create instance.
+### Step 2. Create instance.
 
 Create an instance by passing the container element and option values as parameters.
 
@@ -97,7 +97,7 @@ The user can customize the page or move buttons, and the detailed options for th
 Template options are available in two ways.
 The example below uses the template option to customize the more button.
 
-#### Using string template
+### Using string template
 ```js
 ...
 template: {
@@ -111,7 +111,7 @@ template: {
 ...
 ```
 
-#### Using a template function
+### Using a template function
 ```js
 ...
 template: {

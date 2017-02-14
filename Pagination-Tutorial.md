@@ -143,7 +143,7 @@ When using a template function, the property value is passed to the function par
 |`disabledMoveButton`|`type`|first, prev, next, last|
 |`moreButton`|`type`|prev, next|
 
-## Using custom events
+## Custom events
 
 There are two custom events available in the pagination component.
 

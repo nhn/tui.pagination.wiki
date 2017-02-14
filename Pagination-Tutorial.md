@@ -150,8 +150,8 @@ For each custom event, the `page` number is returned in the` eventData` object, 
 
 
 ```js
-pagination.on('beforeMove', function(eventData.page) {
-    var ePage = eventData.page;
+pagination.on('beforeMove', function(evt) {
+    var ePage = evt.page;
     var result = ajax.call({page: ePage});
 
     if(result) {
@@ -161,8 +161,8 @@ pagination.on('beforeMove', function(eventData.page) {
     }
 });
 
-pagination.on('afterMove', function(eventData.page) {
-    var ePage = eventData.page;
+pagination.on('afterMove', function(evt) {
+    var ePage = evt.page;
     console.log(ePage);
 });
 ```

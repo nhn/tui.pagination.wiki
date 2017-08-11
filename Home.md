@@ -1,6 +1,6 @@
 ### Basics
 
-* [Getting Started]()
+* [Getting Started](https://github.com/nhnent/tui.pagination/wiki/Getting-Started)
 
 ### Etc.
 

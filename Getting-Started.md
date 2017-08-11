@@ -80,7 +80,7 @@ Information about each option is as follows:
 |`[centerAlign]`|`{boolean}`|Whether the page is moved to centered or not|
 |`[firstItemClassName]`|`{string}`|The style class name of the first page button|
 |`[lastItemClassName]`|`{string}`|The style class name of the last page button|
-|`[template]`|`{string|function}`|Template for page and move buttons|
+|`[template]`|`{string\|function}`|Template for page and move buttons|
 
 ## How to use template
 
@@ -167,4 +167,4 @@ pagination.on('afterMove', function(evt) {
 });
 ```
 
-For more information, see [the example page] (https://nhnent.github.io/tui.pagination/latest/tutorial-example1.html).
+For more information, see the [API](https://nhnent.github.io/tui.pagination/latest/).
